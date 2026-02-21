@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Form</title>
+    <style>
+      input {
+        display: flex;
+        margin: 10px 0;
+        padding: 8px;
+        width: 200px;
+      }
+      button {
+        padding: 8px 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Login Form</h2>
+    <form id="loginForm" method="POST" action="submit.html">
+      <input type="text" name="username" placeholder="Username" required />
+      <input type="password" name="password" placeholder="Password" required />
+      <button type="submit">Submit</button>
+    </form>
+    <script>
+      const form = document.getElementById("loginForm");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const formData = {};
+        new FormData(form).forEach((value, key) => {
+          formData[key] = value;
+        });
+
+        localStorage.setItem("loginData", JSON.stringify(formData));
+
+        form.submit();
+      });
+    </script>
+  </body>
+</html>
